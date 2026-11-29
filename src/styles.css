@@ -3185,73 +3185,24 @@ button {
 .how li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; counter-increment: how; line-height: 1.4; }
 .how li::before { content: counter(how); font-family: var(--display); font-size: 26px; line-height: 1; color: var(--accent); }
 
-/* ---------- Responsive shell: mobile first ----------
-   < 720px   phone: full width, bottom tab bar
-   >= 720px  tablet and small laptop: side rail (icons over labels), readable column
-   >= 1100px desktop: wide rail with labels beside icons, wider column, card grids */
-.app { max-width: none; margin: 0; box-shadow: none; }
+/* ---------- Shell: fabber04's phone-width column on every screen ----------
+   < 760px   full width, bottom tab bar
+   >= 760px  framed 430px column, centred
+   >= 1100px framed column with the Stride info rail beside it (see .web below) */
 body { background: var(--ground); }
 .rail-brand { display: none; }
-.detail-footer { max-width: 760px; width: 100%; margin-inline: auto; background: var(--ground); border-top: 1px solid var(--line); }
+.detail-footer { background: var(--ground); border-top: 1px solid var(--line); }
 .feed { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (hover: hover) {
   .list-row:hover, .club-line:hover, .tab:hover { background: var(--surface); }
   .btn-primary:hover { background: var(--accent); }
 }
 
-@media (min-width: 720px) {
-  body { font-size: 18px; }
-  .app:has(.tabbar) { padding-left: 96px; }
-  .tabbar {
-    top: 0; right: auto; bottom: 0; left: 0; width: 96px;
-    flex-direction: column; justify-content: flex-start; gap: 4px;
-    padding: 20px 10px; border-top: 0; border-right: 1px solid var(--line);
-  }
-  .rail-brand { display: flex; justify-content: center; padding: 0 0 18px; color: var(--ink); }
-  .rail-brand .wordmark span { display: none; }
-  .tab { flex: none; min-height: 66px; border-radius: 10px; }
-  .tab.is-active { background: var(--accent-soft); box-shadow: none; }
-  .page { width: 100%; max-width: 780px; margin-inline: auto; padding: 36px 32px 56px; }
-  .app:has(.tabbar) .page { padding-bottom: 56px; }
-  .detail-footer { padding-inline: 32px; position: sticky; }
-  .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .guide-fab { bottom: 24px; right: 24px; }
-  .guide-panel { bottom: 92px; right: 24px; }
-  .onboard { max-width: 540px; margin-inline: auto; }
-  .onboard-footer { margin: auto 0 0; padding-inline: 0; background: transparent; border-top: 0; position: static; }
-}
-
-@media (min-width: 1100px) {
-  .app:has(.tabbar) { padding-left: 240px; }
-  .tabbar { width: 240px; padding: 28px 16px; }
-  .rail-brand { justify-content: flex-start; padding: 0 12px 26px; }
-  .rail-brand .wordmark span { display: inline; }
-  .tab { flex: none; flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 48px; padding: 0 14px; font-size: 17px; }
-  .tab-label { font-size: 17px; }
-  .page { max-width: 1040px; padding: 44px 48px 64px; }
-  .detail-footer { max-width: 1040px; padding-inline: 48px; }
-  .feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 /* Welcome and sign-in: story beside the action on wide screens */
 .welcome-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 16px; }
-@media (min-width: 900px) {
-  .onboard.welcome {
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 72px; align-items: center;
-    max-width: 1120px; padding: 64px 48px;
-  }
-  .welcome-copy { flex: none; }
-  .welcome .onboard-hero { padding-top: 0; flex: none; }
-  .welcome .display { font-size: clamp(56px, 6vw, 88px); line-height: 1; }
-  .welcome .onboard-actions { padding: 32px; border: 1px solid var(--ink); border-radius: 12px; align-self: center; }
-}
-
-
-
 /* Photos on sign-up screens */
 .photo { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
 .photo-tall { height: 190px; }
-@media (min-width: 720px) { .photo { height: 200px; } .photo-tall { height: 280px; } }
 .btn-google { background: #fff; color: #1f1f1f; box-shadow: inset 0 0 0 1px #747775; font-weight: 700; gap: 12px; }
 .mentor-stats > a { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .mentor-stats > * + * { border-left: 1px solid var(--line); }
@@ -3262,10 +3213,6 @@ body { background: var(--ground); }
 .wordmark-lg svg { width: 40px; height: 40px; }
 .wordmark-lg > span { font-size: 30px; }
 .welcome .display, .onboard-hero .display { font-size: 40px; line-height: 1.05; }
-@media (min-width: 720px) {
-  .tabbar { max-width: none; margin: 0; border-radius: 0; background: var(--white); box-shadow: none; backdrop-filter: none; height: auto; }
-}
-
 .booting {
   display: grid;
   flex: 1;
