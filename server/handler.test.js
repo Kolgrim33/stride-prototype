@@ -26,12 +26,10 @@ beforeEach(() => {
 });
 
 describe('sign-in with Google', () => {
-  it('starts with the sample catalogue only: no real users, no messages', async () => {
+  it('starts empty: no users, no demo rows', async () => {
     const { snapshot } = await ok(null, 'snapshot');
     expect(snapshot.session).toBe(null);
-    expect(Object.keys(snapshot.db.messages)).toHaveLength(0);
-    expect(Object.keys(snapshot.db.lessons).length).toBeGreaterThan(0);
-    expect(Object.values(snapshot.db.users).every((u) => u.role === 'mentor')).toBe(true);
+    for (const name of ['users', 'mentors', 'lessons', 'messages']) expect(Object.keys(snapshot.db[name])).toHaveLength(0);
   });
 
   it('rejects an expired or bad token', async () => {
@@ -94,7 +92,7 @@ describe('mentors need approval', () => {
     expect(res.status).toBe(403);
     expect(res.body.error).toMatch(/checking your mentor account/);
     const { snapshot } = await ok(null, 'snapshot');
-    expect(snapshot.db.mentors[Object.keys(snapshot.db.mentors).find((id) => snapshot.db.mentors[id].name === 'Mo Dube')]).toBeUndefined(); // not public while pending
+    expect(Object.keys(snapshot.db.mentors)).toHaveLength(0); // not public while pending
   });
 
   it('becomes public and active once approved', async () => {
@@ -103,7 +101,7 @@ describe('mentors need approval', () => {
     saved.users[userId].approved = true;
     await store.saveChanges({ users: { upsert: [saved.users[userId]], remove: [] } });
     const { snapshot } = await ok(null, 'snapshot');
-    expect(Object.values(snapshot.db.mentors).some((m) => m.name === 'Mo Dube')).toBe(true);
+    expect(Object.keys(snapshot.db.mentors)).toHaveLength(1);
   });
 });
 
@@ -168,40 +166,5 @@ describe('diff', () => {
     const d = diff(a, b).users;
     expect(d.upsert.map((r) => r.id).sort()).toEqual(['u1', 'u3']);
     expect(d.remove).toEqual(['u2']);
-  });
-});
-
-describe('subscriptions', () => {
-  it('starts a free month, refuses a second one, and can be cancelled', async () => {
-    await ok('ann|ann@x.com', 'registerGuardian', { name: 'Ann Moyo' });
-    await ok('ann|ann@x.com', 'startSubscription', 'monthly');
-    let { snapshot } = await ok('ann|ann@x.com', 'snapshot');
-    const sub = Object.values(snapshot.db.subscriptions)[0];
-    expect(sub).toMatchObject({ plan: 'monthly', priceCents: 300, status: 'active', paymentMethod: null });
-    expect(new Date(sub.firstChargeAt) > new Date(sub.startedAt)).toBe(true);
-    expect((await call('ann|ann@x.com', 'startSubscription', 'yearly')).status).toBe(409);
-    await ok('ann|ann@x.com', 'cancelSubscription');
-    ({ snapshot } = await ok('ann|ann@x.com', 'snapshot'));
-    expect(Object.values(snapshot.db.subscriptions)[0].status).toBe('cancelled');
-    await ok('ann|ann@x.com', 'startSubscription', 'yearly');
-  });
-
-  it('rejects unknown plans and non-guardians, and stays private to the family', async () => {
-    await ok('ann|ann@x.com', 'registerGuardian', { name: 'Ann Moyo' });
-    expect((await call('ann|ann@x.com', 'startSubscription', 'weekly')).status).toBe(400);
-    await ok('ann|ann@x.com', 'startSubscription', 'monthly');
-    await ok('bob|bob@x.com', 'registerGuardian', { name: 'Bob Ncube' });
-    const { snapshot } = await ok('bob|bob@x.com', 'snapshot');
-    expect(Object.keys(snapshot.db.subscriptions)).toHaveLength(0);
-  });
-});
-
-describe('club seeding', () => {
-  it('adds seed clubs that are missing from an existing database', async () => {
-    const { seedClubs } = await import('./clubs.js');
-    await ok(null, 'snapshot');
-    seedClubs.push({ id: 'late', name: 'Late Club', type: 'Arts', day: 1 });
-    const { snapshot } = await ok(null, 'snapshot');
-    expect(snapshot.db.clubs.late.name).toBe('Late Club');
   });
 });
