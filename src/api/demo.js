@@ -1,6 +1,164 @@
-// Sample mentors and lessons carried over from the fabber04 fork. They are real rows in the catalogue,
-// but the mentor accounts have no Google login (no uid), so nobody can sign in as them.
-// Bios and counts are sample copy until a real mentor replaces them.
+// Hardcoded sample catalogue from the fabber04 fork: clubs, mentors and lessons. It lives in the app,
+// not in Firestore. remote.js merges it into every snapshot; real rows from the server win.
+// Bios and counts are sample copy.
+export const demoClubs = [
+  {
+    "id": "football",
+    "mentorId": "farai",
+    "name": "Football Academy",
+    "type": "Sport",
+    "day": 6,
+    "time": "9:00 am",
+    "when": "Saturdays, 9:00 am",
+    "short": "Sat, 9:00 am",
+    "ages": "Ages 12 to 17",
+    "range": "12–17",
+    "lead": "Coach · Farai M.",
+    "session": "Training session",
+    "confirmer": "Coach",
+    "note": "Coaches confirm attendance.",
+    "about": "Weekly training with a checked coach. Your guardian approves before you join, and sees every session the coach confirms.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Boots and kit covered by the Stride youth fund"
+    },
+    "spots": null
+  },
+  {
+    "id": "coders",
+    "mentorId": "fabulous",
+    "name": "Junior Coders",
+    "type": "Tech",
+    "day": 3,
+    "time": "4:30 pm",
+    "when": "Wednesdays, 4:30 pm",
+    "short": "Wed, 4:30 pm",
+    "ages": "Ages 13 to 17",
+    "range": "13–17",
+    "lead": "Mentor · Fabulous L.",
+    "session": "Coding session",
+    "confirmer": "Mentor",
+    "note": "Led by checked student mentors.",
+    "about": "Build small apps and games with student mentors who have passed ID and safeguarding checks.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Laptops provided at every session"
+    },
+    "spots": 4
+  },
+  {
+    "id": "robotics",
+    "mentorId": "ruvimbo",
+    "name": "Robotics & AI",
+    "type": "STEM",
+    "day": 5,
+    "time": "4:00 pm",
+    "when": "Fridays, 4:00 pm",
+    "short": "Fri, 4:00 pm",
+    "ages": "Ages 12 to 16",
+    "range": "12–16",
+    "lead": "Mentor · Ruvimbo K.",
+    "session": "Build session",
+    "confirmer": "Mentor",
+    "note": "Hands-on projects and real AI ideas.",
+    "about": "Hands-on robot builds and simple AI projects in small groups, led by checked mentors.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Robot kits covered by a local sponsor"
+    },
+    "spots": 2
+  },
+  {
+    "id": "vocational",
+    "mentorId": "blessing",
+    "name": "Vocational Training",
+    "type": "Career",
+    "day": 6,
+    "time": "10:00 am",
+    "when": "Saturdays, 10:00 am",
+    "short": "Sat, 10:00 am",
+    "ages": "Ages 13 to 17",
+    "range": "13–17",
+    "lead": "Trainer · Blessing T.",
+    "session": "Workshop",
+    "confirmer": "Trainer",
+    "note": "Practical skills for future work readiness.",
+    "about": "Practical skills like basic carpentry, tailoring and repairs, taught by checked trainers.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Tools and materials covered by a local sponsor"
+    },
+    "spots": 1
+  },
+  {
+    "id": "chess",
+    "mentorId": "simba",
+    "name": "Chess and Debate Club",
+    "shortName": "Chess and Debate",
+    "type": "Study",
+    "day": 2,
+    "time": "4:00 pm",
+    "when": "Tuesdays, 4:00 pm",
+    "short": "Tue, 4:00 pm",
+    "ages": "Ages 12 to 17",
+    "range": "12–17",
+    "lead": "Coach · Simba D.",
+    "session": "Club session",
+    "confirmer": "Coach",
+    "note": "Coaches confirm attendance.",
+    "about": "Chess games and friendly debates that build focus and confidence. Coaches confirm every session.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Boards and clocks provided"
+    },
+    "spots": null
+  },
+  {
+    "id": "choir",
+    "mentorId": "nyasha",
+    "name": "Community Choir",
+    "type": "Arts",
+    "day": 4,
+    "time": "4:30 pm",
+    "when": "Thursdays, 4:30 pm",
+    "short": "Thu, 4:30 pm",
+    "ages": "Ages 12 to 17",
+    "range": "12–17",
+    "lead": "Leader · Nyasha P.",
+    "session": "Rehearsal",
+    "confirmer": "Leader",
+    "note": "Leaders confirm attendance.",
+    "about": "Weekly rehearsals and local performances with a checked choir leader.",
+    "cost": {
+      "price": "Free to join",
+      "note": "Transport to performances covered"
+    },
+    "spots": null
+  },
+  {
+    "id": "netball",
+    "mentorId": "chipo",
+    "name": "Netball Club",
+    "type": "Sport",
+    "day": 1,
+    "time": "4:00 pm",
+    "when": "Mondays, 4:00 pm",
+    "short": "Mon, 4:00 pm",
+    "ages": "Ages 12 to 17",
+    "range": "12–17",
+    "lead": "Coach · Chipo G.",
+    "session": "Training session",
+    "confirmer": "Coach",
+    "note": "Coaches confirm attendance.",
+    "about": "Weekly netball training and friendly matches with a checked coach.",
+    "cost": {
+      "price": "$2 a term",
+      "note": "Waived for any family who asks"
+    },
+    "spots": null
+  }
+];
+
 export const demoMentors = [
   {
     "id": "fabulous",
@@ -502,4 +660,19 @@ export function withDemo(db) {
   }
   for (const l of demoLessons) out.lessons[l.id] ||= l;
   return out;
+}
+
+// A look-around session that never touches the server: a sample teen with two clubs.
+export const DEMO_TEEN_ID = 'u_demo_teen';
+export function demoSnapshot() {
+  const base = withDemo({ version: 5, users: {}, mentors: {}, clubs: {}, lessons: {}, memberships: {}, requests: {}, attendance: {}, tasks: {}, badges: {}, messages: {}, reports: {}, ledger: {} });
+  const created = new Date().toISOString();
+  base.users.u_demo_guardian = { id: 'u_demo_guardian', role: 'guardian', name: 'Chiedza Moyo', contact: '', relation: 'Mother', createdAt: created };
+  base.users[DEMO_TEEN_ID] = {
+    id: DEMO_TEEN_ID, role: 'teen', name: 'Tino', surname: 'Moyo', nickname: 'Tino', dob: '2012-03-10', guardianId: 'u_demo_guardian',
+    mentorId: 'fabulous', color: '#2f6f63', interests: ['Sport', 'Study', 'Tech'], goal: 2, routine: { Sun: { label: 'Family', icon: 'home' } },
+    paused: false, quietHours: true, consent: { account: true, clubs: true, mentor: true, messages: true, record: false }, consentLog: [], createdAt: created, demo: true
+  };
+  for (const clubId of ['football', 'chess']) base.memberships[`m_demo_${clubId}`] = { id: `m_demo_${clubId}`, teenId: DEMO_TEEN_ID, clubId, since: '2026-09-01' };
+  return { db: base, session: { userId: DEMO_TEEN_ID }, identity: null, ready: true, error: null };
 }

@@ -1,8 +1,7 @@
 import { Icon } from '../icons.jsx';
-import Photo from './Photo.jsx';
 
 // Header for onboarding steps: back, progress through the current path, title.
-export default function StepHeader({ onBack, step, total, kicker, title, photo = 'notebook', children }) {
+export default function StepHeader({ onBack, step, total, kicker, title, children }) {
   return (
     <header className="stack-12">
       <div className="step-top">
@@ -26,7 +25,6 @@ export default function StepHeader({ onBack, step, total, kicker, title, photo =
           </div>
         )}
       </div>
-      <Photo name={photo} />
       {kicker && <span className="kicker">{kicker}</span>}
       <h1 className="h1">{title}</h1>
       {children && <p className="body-muted">{children}</p>}

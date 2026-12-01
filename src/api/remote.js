@@ -1,8 +1,9 @@
 // The data layer as the browser sees it. Every call goes to POST /api/rpc with the user's Firebase
 // ID token. The server checks the token, runs the rules and sends back only what this person may see.
 import { API_URL, auth, googleSignIn, googleSignOut, onIdTokenChanged } from '../firebase.js';
-import { withDemo } from './demo.js';
+import { demoSnapshot, withDemo } from './demo.js';
 import { ApiError, methodNames } from './rules.js';
+import { emptyDb } from './seed.js';
 
 const POLL_MS = 20000;
 const TIMEOUT_MS = 45000;
@@ -10,6 +11,7 @@ const empty = { db: null, session: null, identity: null };
 
 export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl = (...a) => fetch(...a) } = {}) {
   let snapshot = { ...empty, ready: false, error: null };
+  let looking = false; // sample session: no server calls, no polling
   const listeners = new Set();
   const publish = (next) => {
     snapshot = next.db ? { ...next, db: withDemo(next.db) } : next;
@@ -21,6 +23,7 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
   let applied = 0;
 
   async function call(method, args = []) {
+    if (looking) throw new ApiError('This is a sample. Sign in with Google to do that.', 0);
     const seq = ++sent;
     let token = null;
     try {
@@ -64,14 +67,21 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
       return () => listeners.delete(fn);
     },
     async refresh() {
+      if (looking) return snapshot;
       try {
         await call('snapshot');
       } catch (error) {
-        publish({ ...snapshot, ready: !!snapshot.db, error: error.message });
+        // Server unreachable: still open the app on the built-in sample catalogue.
+        publish({ ...snapshot, db: snapshot.db || emptyDb(), ready: true, error: error.message });
       }
       return snapshot;
     },
+    lookAround() {
+      looking = true;
+      publish(demoSnapshot());
+    },
     async signInWithGoogle() {
+      looking = false;
       try {
         await googleSignIn();
       } catch (error) {
@@ -80,6 +90,11 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
       }
     },
     async signOut() {
+      if (looking) {
+        looking = false;
+        publish({ ...empty, db: withDemo(emptyDb()), ready: true, error: null });
+        return;
+      }
       await googleSignOut();
       publish({ ...empty, db: snapshot.db && { ...snapshot.db, users: {} }, ready: true, error: null });
       await api.refresh();
@@ -89,6 +104,8 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
 
   if (typeof window !== 'undefined') {
     // Fires on load, sign-in, sign-out and each hourly token refresh.
+    // /?look opens the sample session straight away (handy for sharing and screenshots).
+    if (/[?&]look\b/.test(window.location.search)) api.lookAround();
     onIdTokenChanged(auth, () => api.refresh());
     // If Firebase Auth never reports in (blocked or slow), load the signed-out state anyway.
     setTimeout(() => !snapshot.ready && !snapshot.error && api.refresh(), 1500);

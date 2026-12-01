@@ -9,9 +9,62 @@ import { useStore } from '../store.jsx';
 import { attempt, useBackend } from '../api/index.jsx';
 import { consentItems } from '../onboarding.js';
 import { teensOf } from '../api/selectors.js';
+import { MAX_TEENS, PLANS, money } from '../api/money.js';
 
 const roleName = { teen: 'Teen', guardian: 'Guardian', mentor: 'Mentor' };
 const homeOf = { teen: '#/today', guardian: '#/guardian', mentor: '#/dashboard' };
+
+const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function Subscription({ db, user, api }) {
+  const [plan, setPlan] = useState('monthly');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const sub = db.subscriptions?.[user.id];
+  const active = sub?.status === 'active';
+  const run = async (fn) => {
+    setBusy(true);
+    setError(await attempt(fn()));
+    setBusy(false);
+  };
+  return (
+    <>
+      <SectionHead title="Stride subscription" />
+      <section className="panel stack-12" aria-label="Stride subscription">
+        {active ? (
+          <>
+            <p className="row-title">{PLANS[sub.plan].label}</p>
+            <p className="row-meta">
+              Free until {day(sub.firstChargeAt)}, then {money(sub.priceCents, sub.currency)} a {PLANS[sub.plan].per}. Covers you and up to {MAX_TEENS} teens.
+            </p>
+            <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => run(() => api.cancelSubscription())}>
+              Cancel subscription
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="row-meta">
+              {sub ? `Cancelled on ${day(sub.cancelledAt)}. ` : ''}The first month is free. One subscription covers you and up to {MAX_TEENS} teens.
+            </p>
+            <div className="row-8 wrap" role="group" aria-label="Plan">
+              {Object.values(PLANS).map((p) => (
+                <button key={p.id} type="button" className={plan === p.id ? 'chip is-on' : 'chip'} aria-pressed={plan === p.id} onClick={() => setPlan(p.id)}>
+                  {p.label}
+                  {p.note ? ` · ${p.note}` : ''}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => api.startSubscription(plan))}>
+              Start your free month
+            </button>
+          </>
+        )}
+        <FieldError>{error}</FieldError>
+        <p className="fine fine-left">Payments by EcoCash are not switched on yet. Nothing is charged, and we will ask before the first payment.</p>
+      </section>
+    </>
+  );
+}
 
 export default function Account() {
   const { set } = useStore();
@@ -105,6 +158,8 @@ export default function Account() {
           </section>
         </>
       )}
+
+      {user.role === 'guardian' && <Subscription db={db} user={user} api={api} />}
 
       {user.role === 'mentor' && (
         <a className="btn btn-ghost" href="#/mentor">

@@ -1,8 +1,69 @@
 import { useState } from 'react';
-import Photo from '../../components/Photo.jsx';
-import Wordmark from '../../components/Wordmark.jsx';
 import FieldError from '../../components/FieldError.jsx';
 import { attempt, useBackend } from '../../api/index.jsx';
+
+function StrideMark() {
+  return (
+    <svg viewBox="0 0 80 80" width="46" height="46" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+        <path d="M16 58V38" />
+        <path d="M30 58V30" />
+        <path d="M44 58V22" />
+        <path d="M58 58V14" />
+        <path d="M12 62L68 18" />
+      </g>
+    </svg>
+  );
+}
+
+function DotDivider({ tone = 'dark' }) {
+  return (
+    <div className={`splash-dots is-${tone}`} aria-hidden="true">
+      <span className="splash-dots-line" />
+      <span className="splash-dots-side" />
+      <span className="splash-dots-center" />
+      <span className="splash-dots-side" />
+      <span className="splash-dots-line" />
+    </div>
+  );
+}
+
+export function SplashFrame({ kicker, tagline, note, children }) {
+  return (
+    <main className="page onboard splash">
+      <div className="splash-stage">
+        <section className="splash-card">
+          <div className="splash-glow" aria-hidden="true" />
+          <div className="splash-card-rule" aria-hidden="true" />
+          <div className="splash-card-copy">
+            <div className="splash-logo">
+              <span className="splash-logo-ring" aria-hidden="true" />
+              <span className="splash-mark">
+                <StrideMark />
+              </span>
+            </div>
+            <p className="splash-script">Welcome to</p>
+            <DotDivider />
+            <h1 className="splash-title">Stride</h1>
+          </div>
+        </section>
+      </div>
+      <section className="splash-lower">
+        <p className="splash-kicker">{kicker}</p>
+        <DotDivider tone="light" />
+        <p className="splash-tagline">{tagline}</p>
+        {note ? <p className="splash-note">{note}</p> : null}
+        <div className="splash-marklet" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="stack-12 onboard-actions splash-actions">{children}</div>
+      </section>
+    </main>
+  );
+}
+
 
 const GoogleMark = () => (
   <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -25,37 +86,20 @@ export default function Welcome() {
   };
 
   return (
-    <main className="page onboard welcome">
-      <div className="welcome-copy">
-      <div className="onboard-hero">
-        <Wordmark size="lg" />
-        <h1 className="display">
-          Something good
-          <br />
-          <em>to do after school.</em>
-        </h1>
-        <p className="body-muted">
-          Clubs, mentors and short lessons for 12 to 17 year olds in Zimbabwe.
-        </p>
-      </div>
-
-      <Photo name="pitch" tall />
-
-      <ol className="how">
-        <li>A guardian adds their teen and approves every club.</li>
-        <li>Mentors are approved by Stride before any teen can see them.</li>
-        <li>Messages stay inside Stride, and the guardian can read all of them.</li>
-      </ol>
-      </div>
-
-      <div className="stack-12 onboard-actions">
-        <button type="button" className="btn btn-google" disabled={busy} onClick={start}>
-          <GoogleMark />
-          {busy ? 'Opening Google…' : 'Continue with Google'}
-        </button>
-        <FieldError>{error}</FieldError>
-        <p className="fine">Teens sign in with their own Google account and a code from their guardian.</p>
-      </div>
-    </main>
+    <SplashFrame
+      kicker="Clubs and mentors"
+      tagline="Things to do, people who care."
+      note="For 12 to 17 year olds in Zimbabwe. A guardian approves every step."
+    >
+      <button type="button" className="btn btn-google" disabled={busy} onClick={start}>
+        <GoogleMark />
+        {busy ? 'Opening Google…' : 'Continue with Google'}
+      </button>
+      <FieldError>{error}</FieldError>
+      <button type="button" className="btn btn-ghost" onClick={() => api.lookAround()}>
+        Look around first
+      </button>
+      <p className="fine">Teens sign in with their own Google account and a code from their guardian.</p>
+    </SplashFrame>
   );
 }

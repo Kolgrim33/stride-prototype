@@ -6,7 +6,7 @@ import MentorAvatar from '../../components/MentorAvatar.jsx';
 import MeDot from '../../components/MeDot.jsx';
 import { attempt, useBackend } from '../../api/index.jsx';
 import { ledClubs, membersOf, tasksToReview, teensOfMentor, unreadCount } from '../../api/selectors.js';
-import { feeLabel, money, owed } from '../../api/money.js';
+import { clubShare, feeLabel, money, owed } from '../../api/money.js';
 import { addDays, formatDay, formatWhenShort, isoDate, lastSessionDate } from '../../api/dates.js';
 
 function TaskCard({ db, task, api }) {
@@ -90,7 +90,7 @@ function Register({ db, club, api }) {
       </div>
       {club.sessionFeeCents > 0 && (
         <p className="row-meta">
-          {feeLabel(club)} · owed so far {money(owed(db, (r) => r.clubId === club.id).cents, club.currency)} ({owed(db, (r) => r.clubId === club.id).sessions} confirmed). Nothing has been charged.
+          {feeLabel(club)} · owed so far {money(owed(db, (r) => r.clubId === club.id).cents, club.currency)} ({owed(db, (r) => r.clubId === club.id).sessions} confirmed), of which your club keeps {money(clubShare(db, club.id), club.currency)}. Nothing has been charged.
         </p>
       )}
       <div className="week-switch">

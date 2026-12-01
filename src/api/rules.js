@@ -5,6 +5,7 @@ import { categories } from '../data.js';
 import { MAX_AGE, MIN_AGE, POLICY_VERSION, ageFrom, defaultConsent } from '../onboarding.js';
 import { isoDate } from './dates.js';
 import { teenColors } from './seed.js';
+import { PLANS, TRIAL_MONTHS, splitFee } from './money.js';
 
 export class ApiError extends Error {
   constructor(message, status = 403) {
@@ -24,7 +25,7 @@ export const methodNames = [
   'registerGuardian', 'registerMentor', 'createTeen', 'joinWithCode', 'newJoinCode', 'updateTeenProfile', 'setTeenLimits',
   'setConsent', 'deleteTeen', 'requestClub', 'cancelRequest', 'decideRequest', 'setAttendance',
   'saveSteps', 'submitTask', 'withdrawTask', 'reviewTask', 'saveLesson', 'deleteLesson', 'sendMessage',
-  'markThreadRead', 'fileReport'
+  'markThreadRead', 'fileReport', 'startSubscription', 'cancelSubscription'
 ];
 
 const values = (collection) => Object.values(collection || {});
@@ -257,7 +258,7 @@ const methods = {
       if (fee > 0 && !db.ledger[entryId]) {
         db.ledger[entryId] = {
           id: entryId, attendanceId: id, clubId, teenId, guardianId: db.users[teenId]?.guardianId || null,
-          amountCents: fee, currency: club.currency || 'USD', status: 'accrued', at: c.nowIso
+          amountCents: fee, ...splitFee(fee, c.nowIso), currency: club.currency || 'USD', status: 'accrued', at: c.nowIso
         };
       }
     } else {
@@ -266,6 +267,31 @@ const methods = {
       delete db.ledger[entryId];
     }
     return present ? id : null;
+  },
+
+  // Family subscription. Recorded only: no payment is taken until billing is switched on, so the first month is free by definition.
+  startSubscription(db, c, planId) {
+    const guardian = c.requireRole('guardian');
+    const plan = PLANS[planId];
+    check(plan, 'Choose monthly or yearly.', 400);
+    const existing = db.subscriptions[guardian.id];
+    check(!existing || existing.status === 'cancelled', 'You already have a subscription.', 409);
+    const firstChargeAt = new Date(c.now);
+    firstChargeAt.setUTCMonth(firstChargeAt.getUTCMonth() + TRIAL_MONTHS);
+    db.subscriptions[guardian.id] = {
+      id: guardian.id, guardianId: guardian.id, plan: plan.id, priceCents: plan.cents, currency: plan.currency,
+      status: 'active', startedAt: c.nowIso, firstChargeAt: firstChargeAt.toISOString(), cancelledAt: null, paymentMethod: null
+    };
+    return guardian.id;
+  },
+
+  cancelSubscription(db, c) {
+    const guardian = c.requireRole('guardian');
+    const sub = db.subscriptions[guardian.id];
+    check(sub && sub.status === 'active', 'You have no active subscription.', 404);
+    sub.status = 'cancelled';
+    sub.cancelledAt = c.nowIso;
+    return guardian.id;
   },
 
   saveSteps(db, c, lessonId, steps) {

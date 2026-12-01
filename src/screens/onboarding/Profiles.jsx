@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FieldError from '../../components/FieldError.jsx';
 import StepHeader from '../../components/StepHeader.jsx';
 import Wordmark from '../../components/Wordmark.jsx';
+import { SplashFrame } from './Welcome.jsx';
 import { relations } from '../../onboarding.js';
 
 const roles = [
@@ -12,23 +13,14 @@ const roles = [
 
 export function RoleChoice({ identity, go, onSignOut }) {
   return (
-    <main className="page onboard">
-      <Wordmark size="md" />
-      <StepHeader photo="chess" kicker={identity?.email} title="Who are you on Stride?">
-        You can only pick once for this Google account.
-      </StepHeader>
-      <ul className="role-list">
-        {roles.map((r) => (
-          <li key={r.id}>
-            <button type="button" className="role-row" onClick={() => go(r.id)}>
-              <span className="row-title">{r.title}</span>
-              <span className="row-meta">{r.detail}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button type="button" className="btn btn-quiet" onClick={onSignOut}>Use a different Google account</button>
-    </main>
+    <SplashFrame kicker={identity?.email || 'Signed in'} tagline="Who are you on Stride?" note="You can only pick once for this Google account.">
+      {roles.map((r, i) => (
+        <button key={r.id} type="button" className={i === 0 ? 'btn btn-primary' : 'btn btn-ghost'} onClick={() => go(r.id)}>
+          {r.title}
+        </button>
+      ))}
+      <button type="button" className="link-btn" onClick={onSignOut}>Use a different Google account</button>
+    </SplashFrame>
   );
 }
 
