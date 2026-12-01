@@ -4,6 +4,7 @@
 import { ApiError, applyMethod, methodNames } from '../src/api/rules.js';
 import { collections, emptyDb } from '../src/api/seed.js';
 import { seedClubs } from './clubs.js';
+import { demoRows } from './demo.js';
 import { visibleTo } from './visibility.js';
 
 const allowed = new Set(methodNames);
@@ -34,8 +35,13 @@ export function diff(prev, next) {
 export function createHandler({ store, verifyToken, now = () => new Date() }) {
   async function loadDb() {
     const db = await store.load();
-    if (db) return db;
+    // Create-only: adds any seed club that is not there yet and never touches one a leader has edited.
+    const demo = demoRows();
+    if (db && seedClubs.every((club) => db.clubs?.[club.id]) && Object.keys(demo.lessons).every((id) => db.lessons?.[id])) return db;
     const seeded = emptyDb();
+    Object.assign(seeded.users, demo.users);
+    Object.assign(seeded.mentors, demo.mentors);
+    Object.assign(seeded.lessons, demo.lessons);
     for (const club of seedClubs) seeded.clubs[club.id] = club;
     await store.fillMissing(seeded);
     return (await store.load()) || seeded;

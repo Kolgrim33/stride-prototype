@@ -4,6 +4,7 @@ import { API_URL, auth, googleSignIn, googleSignOut, onIdTokenChanged } from '..
 import { ApiError, methodNames } from './rules.js';
 
 const POLL_MS = 20000;
+const TIMEOUT_MS = 45000;
 const empty = { db: null, session: null, identity: null };
 
 export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl = (...a) => fetch(...a) } = {}) {
@@ -20,16 +21,27 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
 
   async function call(method, args = []) {
     const seq = ++sent;
-    const token = auth.currentUser ? await auth.currentUser.getIdToken() : null;
+    let token = null;
+    try {
+      token = auth.currentUser ? await Promise.race([auth.currentUser.getIdToken(), new Promise((_, no) => setTimeout(no, 10000))]) : null;
+    } catch {
+      token = null;
+    }
+    // A sleeping free-tier server can take a while to wake; never let the spinner hang forever.
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller && setTimeout(() => controller.abort(), TIMEOUT_MS);
     let response;
     try {
       response = await fetchImpl(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ method, args })
+        body: JSON.stringify({ method, args }),
+        ...(controller ? { signal: controller.signal } : {})
       });
     } catch {
       throw new ApiError("Can't reach Stride. Check your connection and try again.", 0);
+    } finally {
+      clearTimeout(timer);
     }
     const body = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -77,6 +89,8 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
   if (typeof window !== 'undefined') {
     // Fires on load, sign-in, sign-out and each hourly token refresh.
     onIdTokenChanged(auth, () => api.refresh());
+    // If Firebase Auth never reports in (blocked or slow), load the signed-out state anyway.
+    setTimeout(() => !snapshot.ready && !snapshot.error && api.refresh(), 1500);
     setInterval(() => {
       if (document.visibilityState === 'visible' && snapshot.session) api.refresh();
     }, POLL_MS);
