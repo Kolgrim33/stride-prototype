@@ -1,6 +1,7 @@
 // The data layer as the browser sees it. Every call goes to POST /api/rpc with the user's Firebase
 // ID token. The server checks the token, runs the rules and sends back only what this person may see.
 import { API_URL, auth, googleSignIn, googleSignOut, onIdTokenChanged } from '../firebase.js';
+import { withDemo } from './demo.js';
 import { ApiError, methodNames } from './rules.js';
 
 const POLL_MS = 20000;
@@ -11,7 +12,7 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
   let snapshot = { ...empty, ready: false, error: null };
   const listeners = new Set();
   const publish = (next) => {
-    snapshot = next;
+    snapshot = next.db ? { ...next, db: withDemo(next.db) } : next;
     listeners.forEach((fn) => fn());
   };
 

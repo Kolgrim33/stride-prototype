@@ -490,13 +490,16 @@ export const demoLessons = [
   }
 ];
 
-export function demoRows() {
-  const rows = { users: {}, mentors: {}, lessons: {} };
+export function withDemo(db) {
+  if (!db) return db;
+  const out = { ...db, users: { ...db.users }, mentors: { ...db.mentors }, clubs: { ...db.clubs }, lessons: { ...db.lessons } };
+  for (const c of demoClubs) out.clubs[c.id] ||= c;
   for (const m of demoMentors) {
+    if (out.mentors[m.id]) continue;
     const userId = `u_demo_${m.id}`;
-    rows.mentors[m.id] = { ...m, userId };
-    rows.users[userId] = { id: userId, role: "mentor", name: m.name, mentorId: m.id, approved: true, demo: true, createdAt: "2026-10-01T09:00:00.000Z" };
+    out.mentors[m.id] = { ...m, userId };
+    out.users[userId] ||= { id: userId, role: 'mentor', name: m.name, mentorId: m.id, approved: true, demo: true };
   }
-  for (const l of demoLessons) rows.lessons[l.id] = l;
-  return rows;
+  for (const l of demoLessons) out.lessons[l.id] ||= l;
+  return out;
 }
