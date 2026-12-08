@@ -3249,3 +3249,12 @@ body { background: var(--ground); }
 @media (min-width: 720px) {
   .tabbar { max-width: none; margin: 0; border-radius: 0; background: var(--white); box-shadow: none; backdrop-filter: none; height: auto; }
 }
+
+/* Partners (welcome and account) */
+.partners { width: 100%; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+.partners-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+.partners-intro { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.partners-label { margin: 14px 0 6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.partners-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.partners-list li { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 8px; background: var(--white); font-size: 13px; }
+.partners.is-compact { margin-top: 8px; }

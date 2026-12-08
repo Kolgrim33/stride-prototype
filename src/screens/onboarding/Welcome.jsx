@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import FieldError from '../../components/FieldError.jsx';
+import Partners from '../../components/Partners.jsx';
 import { attempt, useBackend } from '../../api/index.jsx';
 
 function StrideMark() {
@@ -100,6 +101,7 @@ export default function Welcome() {
         Look around first
       </button>
       <p className="fine">Teens sign in with their own Google account and a code from their guardian.</p>
+      <Partners />
     </SplashFrame>
   );
 }

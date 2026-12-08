@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../icons.jsx';
 import NavBar from '../components/NavBar.jsx';
 import SectionHead from '../components/SectionHead.jsx';
+import Partners from '../components/Partners.jsx';
 import FieldError from '../components/FieldError.jsx';
 import MeDot from '../components/MeDot.jsx';
 import MentorAvatar from '../components/MentorAvatar.jsx';
@@ -167,6 +168,8 @@ export default function Account() {
           See your public profile
         </a>
       )}
+
+      <Partners compact />
 
       <FieldError>{error}</FieldError>
 
