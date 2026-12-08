@@ -37,7 +37,7 @@ const parseHash = () => window.location.hash.replace(/^#\/?/, '').split('/').fil
 
 // Hash routing (#/clubs, #/club/football) keeps the app working on any static host.
 function resolve(parts, user, db) {
-  const [name, a, b] = parts;
+  const [name, a, b, c] = parts;
   const role = user.role;
   const tabs = tabScreens[role];
   if (!name) return { tab: homeOf[role] };
@@ -48,7 +48,9 @@ function resolve(parts, user, db) {
   if (name === 'mentor' && !a && role === 'mentor') {
     return { screen: <MentorProfile person={db.mentors[user.mentorId]} /> };
   }
-  if (name === 'mentor' && a) return db.mentors[a] ? { screen: <MentorProfile key={a} person={db.mentors[a]} /> } : null;
+  if (name === 'mentor' && a) {
+    return db.mentors[a] ? { screen: <MentorProfile key={a} person={db.mentors[a]} from={b} teenId={c} /> } : null;
+  }
 
   if (role === 'teen') {
     if (name === 'swipe') return { screen: <Swipe /> };
@@ -69,7 +71,7 @@ function resolve(parts, user, db) {
 function Loading({ error, onRetry }) {
   return (
     <div className="app">
-      <main className="page loading-page" aria-busy={!error}>
+      <main className="page loading-page" aria-busy={!error} aria-label={error ? undefined : 'Loading'}>
         {error ? (
           <>
             <p className="body">{error}</p>
@@ -78,7 +80,13 @@ function Loading({ error, onRetry }) {
             </button>
           </>
         ) : (
-          <span className="spinner" aria-label="Loading" />
+          <div className="skeleton" aria-hidden="true">
+            <div className="skel skel-hero" />
+            <div className="skel skel-line skel-line-lg" />
+            <div className="skel skel-line" />
+            <div className="skel skel-btn" />
+            <div className="skel skel-btn" />
+          </div>
         )}
       </main>
     </div>

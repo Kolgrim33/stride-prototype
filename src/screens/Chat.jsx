@@ -67,7 +67,7 @@ export default function Chat({ teenId, mentorId, readOnly = false }) {
             </span>
           </div>
         ) : (
-          <a className="confirmer" href={`#/mentor/${mentorId}`}>
+          <a className="confirmer" href={user.role === 'guardian' ? `#/mentor/${mentorId}/chat/${teenId}` : `#/mentor/${mentorId}/chat`}>
             <MentorAvatar size="md" person={mentor} />
             <span className="stack-2 grow">
               <span className="row-title">{readOnly ? `${teen?.name} and ${mentor?.name}` : mentor?.name}</span>

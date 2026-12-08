@@ -39,10 +39,15 @@ export default function Learn() {
   return (
     <main className="page">
       <div className="toolbar-row toolbar-row-split">
-        <span className="offline-pill">
+        <button
+          type="button"
+          className={filter === 'Saved' ? 'offline-pill is-on' : 'offline-pill'}
+          aria-pressed={filter === 'Saved'}
+          onClick={() => set({ learnFilter: filter === 'Saved' ? 'All' : 'Saved' })}
+        >
           <Icon name="download" size={15} strokeWidth={2} />
           {savedCount} saved, play with no data
-        </span>
+        </button>
       </div>
 
       <header className="title-block">

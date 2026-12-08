@@ -173,7 +173,7 @@ export default function Account() {
 
       <FieldError>{error}</FieldError>
 
-      <button type="button" className="btn btn-primary" onClick={signOut}>
+      <button type="button" className="btn btn-quiet" onClick={signOut}>
         Sign out
       </button>
 

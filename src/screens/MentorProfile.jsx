@@ -6,7 +6,17 @@ import { allowed } from '../api/selectors.js';
 
 const backFor = { teen: '#/mentor', guardian: '#/guardian', mentor: '#/dashboard' };
 
-export default function MentorProfile({ person }) {
+// Opened from a conversation or the messages list, so Back returns there instead of home.
+function backHref(user, mentor, from, teenId) {
+  if (from === 'messages') return '#/messages';
+  if (from === 'chat') {
+    if (user.role === 'guardian' && teenId) return `#/chat/${teenId}/${mentor.id}`;
+    if (user.role === 'teen') return `#/chat/${mentor.id}`;
+  }
+  return backFor[user.role];
+}
+
+export default function MentorProfile({ person, from, teenId }) {
   const { user } = useBackend();
   const [failed, setFailed] = useState(false);
   const mentor = person;
@@ -14,7 +24,7 @@ export default function MentorProfile({ person }) {
 
   return (
     <main className="page">
-      <NavBar title={user.role === 'mentor' && user.mentorId === mentor.id ? 'Your public profile' : 'Mentor profile'} back={backFor[user.role]} />
+      <NavBar title={user.role === 'mentor' && user.mentorId === mentor.id ? 'Your public profile' : 'Mentor profile'} back={backHref(user, mentor, from, teenId)} />
 
       <section className="mentor-hero" aria-label={mentor.name}>
         {mentor.photo && !failed ? (
@@ -31,7 +41,7 @@ export default function MentorProfile({ person }) {
         <span className="row-meta">{mentor.role}</span>
         <span className="mentor-badge">
           <Icon name="shield" size={14} strokeWidth={2.4} />
-          Approved by Stride
+          {mentor.badge || 'Approved by Stride'}
         </span>
       </div>
 
@@ -39,6 +49,11 @@ export default function MentorProfile({ person }) {
         <section className="card card-pad" aria-label="About">
           <h2 className="section-title">About {mentor.first}</h2>
           <p className="body">{mentor.bio}</p>
+          {mentor.linkedin ? (
+            <a className="mentor-link" href={mentor.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn profile
+            </a>
+          ) : null}
         </section>
       )}
 

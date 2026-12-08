@@ -10,6 +10,7 @@ import { clubChecks } from '../data.js';
 import { feeLabel, money } from '../api/money.js';
 import { clubStatus, membersOf, requestFor, teensOf } from '../api/selectors.js';
 import { nextSessionDates } from '../api/dates.js';
+import { profileOf } from '../clubProfiles.js';
 
 const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const backFor = { teen: '#/clubs', guardian: '#/clubs', mentor: '#/dashboard' };
@@ -58,6 +59,7 @@ function TeenAction({ club, db, teen, api }) {
 export default function ClubDetail({ club }) {
   const { db, user, api } = useBackend();
   const leader = db.mentors[club.mentorId];
+  const profile = profileOf(club);
   const family = user.role === 'guardian' ? membersOf(db, club.id).filter((t) => teensOf(db, user.id).some((k) => k.id === t.id)) : [];
 
   return (
@@ -85,12 +87,53 @@ export default function ClubDetail({ club }) {
 
         <p className="body">{club.about}</p>
 
+        <section className="panel" aria-label={`${club.name} profile`}>
+          <div className="panel-head">
+            <h3 className="section-title">Club profile</h3>
+          </div>
+          {profile.summary ? <p className="body">{profile.summary}</p> : null}
+          <dl className="club-profile">
+            {profile.established ? (
+              <div>
+                <dt>Established</dt>
+                <dd>{profile.established}</dd>
+              </div>
+            ) : null}
+            <div>
+              <dt>Meets</dt>
+              <dd>{profile.meets}</dd>
+            </div>
+            <div>
+              <dt>Venue</dt>
+              <dd>{profile.venue}</dd>
+            </div>
+            <div>
+              <dt>Open to</dt>
+              <dd>{profile.openTo}</dd>
+            </div>
+            <div>
+              <dt>Membership</dt>
+              <dd>{profile.membership}</dd>
+            </div>
+            {profile.website ? (
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={profile.website} target="_blank" rel="noreferrer">
+                    {profile.websiteLabel || profile.website}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        </section>
+
         {leader && (
           <a className="confirmer" href={`#/mentor/${leader.id}`} aria-label={`${leader.name}'s profile`}>
             <MentorAvatar size="md" person={leader} />
             <span className="stack-2 grow">
               <span className="row-title">{leader.name}</span>
-              <span className="row-meta">{club.lead.split(' · ')[0]} · confirms every session</span>
+              <span className="row-meta">{club.lead.split(' · ')[0]}</span>
             </span>
             <Icon name="arrowRight" size={16} strokeWidth={1.8} color="var(--subtle)" />
           </a>

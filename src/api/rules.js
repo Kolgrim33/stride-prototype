@@ -273,7 +273,7 @@ const methods = {
   startSubscription(db, c, planId) {
     const guardian = c.requireRole('guardian');
     const plan = PLANS[planId];
-    check(plan, 'Choose monthly or yearly.', 400);
+    check(plan, 'Choose weekly, monthly or yearly.', 400);
     const existing = db.subscriptions[guardian.id];
     check(!existing || existing.status === 'cancelled', 'You already have a subscription.', 409);
     const firstChargeAt = new Date(c.now);

@@ -2,12 +2,34 @@
 // ID token. The server checks the token, runs the rules and sends back only what this person may see.
 import { API_URL, auth, googleSignIn, googleSignOut, onIdTokenChanged } from '../firebase.js';
 import { demoSnapshot, withDemo } from './demo.js';
-import { ApiError, methodNames } from './rules.js';
+import { ApiError, applyMethod, methodNames } from './rules.js';
 import { emptyDb } from './seed.js';
 
 const POLL_MS = 20000;
 const TIMEOUT_MS = 45000;
+const LOOK_KEY = 'stride-look-progress';
+const LOOK_WRITES = new Set(['saveSteps', 'submitTask', 'withdrawTask']);
 const empty = { db: null, session: null, identity: null };
+
+function restoreLook(snap) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(LOOK_KEY) || 'null');
+    if (!saved) return snap;
+    snap.db.tasks = { ...snap.db.tasks, ...saved.tasks };
+    snap.db.badges = { ...snap.db.badges, ...saved.badges };
+  } catch {
+    // a private window keeps the sample only until refresh
+  }
+  return snap;
+}
+
+function rememberLook(db) {
+  try {
+    sessionStorage.setItem(LOOK_KEY, JSON.stringify({ tasks: db.tasks, badges: db.badges }));
+  } catch {
+    // nothing to keep
+  }
+}
 
 export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl = (...a) => fetch(...a) } = {}) {
   let snapshot = { ...empty, ready: false, error: null };
@@ -23,7 +45,14 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
   let applied = 0;
 
   async function call(method, args = []) {
-    if (looking) throw new ApiError('This is a sample. Sign in with Google to do that.', 0);
+    if (looking) {
+      if (!LOOK_WRITES.has(method)) throw new ApiError('This is a sample. Sign in with Google to do that.', 0);
+      const db = structuredClone(snapshot.db);
+      const { value } = applyMethod(db, method, args, { identity: { uid: 'look' } });
+      rememberLook(db);
+      publish({ ...snapshot, db, ready: true, error: null });
+      return value;
+    }
     const seq = ++sent;
     let token = null;
     try {
@@ -78,7 +107,7 @@ export function createRemoteBackend({ endpoint = `${API_URL}/api/rpc`, fetchImpl
     },
     lookAround() {
       looking = true;
-      publish(demoSnapshot());
+      publish(restoreLook(demoSnapshot()));
     },
     async signInWithGoogle() {
       looking = false;

@@ -20,10 +20,12 @@ export function feeLabel(club) {
   return club.sessionFeeCents > 0 ? `${money(club.sessionFeeCents, club.currency)} a session` : 'Free';
 }
 
-/** Family plans, in cents. A family subscription covers one guardian and up to three teens. Billing is not switched on yet. */
+/** Family plans, in cents. A family subscription covers one guardian and up to three teens. Billing is not switched on yet.
+    Sep–Nov 2026 revenue is these prices: 75 weekly plans for 12 weeks ($450), 48 monthly plans for 3 months ($288), 12 yearly plans ($240). */
 export const PLANS = {
-  monthly: { id: 'monthly', cents: 300, currency: 'USD', label: '$3 a month', per: 'month' },
-  yearly: { id: 'yearly', cents: 3000, currency: 'USD', label: '$30 a year', per: 'year', note: 'Two months free' }
+  weekly: { id: 'weekly', cents: 50, currency: 'USD', label: '$0.50 a week', per: 'week' },
+  monthly: { id: 'monthly', cents: 200, currency: 'USD', label: '$2 a month', per: 'month' },
+  yearly: { id: 'yearly', cents: 2000, currency: 'USD', label: '$20 a year', per: 'year', note: 'Two months free' }
 };
 export const TRIAL_MONTHS = 1;
 export const MAX_TEENS = 3;

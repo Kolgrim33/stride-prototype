@@ -39,7 +39,7 @@ Each collection is an object keyed by `id` in the browser and a Firestore collec
 | `tasks` | `teenId, lessonId, steps, status (draft, submitted, confirmed, returned), submittedAt, reviewedAt, reviewedBy, note` |
 | `badges` | `teenId, name, mentorId, clubId, lessonId, at` |
 | `messages` | `teenId, mentorId, from (teen or mentor), text, at, readAt` |
-| `subscriptions` | one per guardian (`id` = guardian id): `plan (monthly, yearly), priceCents, currency, status (active, cancelled), startedAt, firstChargeAt, cancelledAt, paymentMethod`. A record only: nothing is charged yet |
+| `subscriptions` | one per guardian (`id` = guardian id): `plan (weekly, monthly, yearly), priceCents, currency, status (active, cancelled), startedAt, firstChargeAt, cancelledAt, paymentMethod`. A record only: nothing is charged yet |
 | `ledger` | one row per confirmed session with a fee: `amountCents, strideCents, clubCents, status (accrued)`. Stride's cut is 0 until `PILOT_ENDS` in `money.js`, then 10% |
 | `reports` | `by, role, teenId, mentorId, reason, text, at, status` |
 

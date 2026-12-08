@@ -57,8 +57,13 @@ export default function GuideWidget() {
       {open && (
         <section className="guide-panel" role="dialog" aria-label="Stride Guide">
           <header className="guide-head">
-            <Icon name="message" size={18} strokeWidth={1.8} />
-            <span className="row-title grow">Stride Guide</span>
+            <span className="guide-mark" aria-hidden="true">
+              <Icon name="message" size={18} strokeWidth={1.8} />
+            </span>
+            <span className="stack-2 grow">
+              <span className="row-title">Stride Guide</span>
+              <span className="guide-kicker">Clubs, lessons, and how Stride works</span>
+            </span>
             <button type="button" className="guide-close" aria-label="Close guide" onClick={() => setOpen(false)}>
               <Icon name="x" size={18} strokeWidth={2} />
             </button>
@@ -76,7 +81,7 @@ export default function GuideWidget() {
             )}
             {turns.map((m, i) => (
               <li key={i}>
-                <div className={`bubble ${m.role === 'user' ? 'is-own' : 'is-mentor'}`}>{m.content}</div>
+                <div className={`bubble guide-bubble ${m.role === 'user' ? 'is-own' : 'is-mentor'}`}>{m.content}</div>
               </li>
             ))}
             {busy && (
@@ -115,7 +120,7 @@ export default function GuideWidget() {
           </form>
         </section>
       )}
-      <button type="button" className="guide-fab" aria-label={open ? 'Close Stride Guide' : 'Ask Stride Guide'} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className={open ? 'guide-fab is-open' : 'guide-fab'} aria-label={open ? 'Close Stride Guide' : 'Ask Stride Guide'} aria-expanded={open} onClick={() => setOpen(!open)}>
         <Icon name={open ? 'x' : 'message'} size={24} strokeWidth={1.8} />
       </button>
     </>

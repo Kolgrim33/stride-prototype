@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon, PauseFill, PlayFill } from '../icons.jsx';
 import NavBar from '../components/NavBar.jsx';
 import Status from '../components/Status.jsx';
@@ -9,17 +9,29 @@ import { attempt, useBackend } from '../api/index.jsx';
 import { lessonMentor, taskFor } from '../api/selectors.js';
 
 const isVideoFile = (url) => /\.(mp4|webm)(\?.*)?$/i.test(url || '');
+const youtubeId = (url) => String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1] || '';
 const backFor = { teen: '#/learn', guardian: '#/guardian', mentor: '#/lessons' };
 
-function Video({ lesson, saved, playing, onToggle, onSave }) {
-  if (isVideoFile(lesson.videoUrl)) {
+function Video({ lesson, saved, playing, progress, onToggle, onSave }) {
+  const youtube = youtubeId(lesson.videoUrl);
+  if (isVideoFile(lesson.videoUrl) || youtube) {
     return (
-      <section className="video" aria-label="Lesson video">
-        <video className="video-poster" src={lesson.videoUrl} poster={lesson.image || undefined} controls playsInline preload="metadata" />
+      <section className={youtube ? 'video is-embed' : 'video'} aria-label="Lesson video">
+        {youtube ? (
+          <iframe
+            className="video-frame"
+            src={`https://www.youtube-nocookie.com/embed/${youtube}?rel=0`}
+            title={lesson.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <video className="video-poster" src={lesson.videoUrl} poster={lesson.image || undefined} controls playsInline preload="metadata" />
+        )}
       </section>
     );
   }
-  const elapsed = Math.round(lesson.minutes * 0.4);
+  const elapsed = Math.min(lesson.minutes, Math.round((progress / 100) * lesson.minutes));
   return (
     <section className="video" aria-label="Lesson video">
       {lesson.image ? <img className="video-poster" src={lesson.image} alt="" draggable="false" /> : <span className="video-poster" />}
@@ -47,7 +59,7 @@ function Video({ lesson, saved, playing, onToggle, onSave }) {
       <div className="video-bar">
         <span className="num">{elapsed}:00</span>
         <div className="progress grow">
-          <span style={{ width: `${(elapsed / lesson.minutes) * 100}%` }} />
+          <span style={{ width: `${progress}%` }} />
         </div>
         <span className="num">{lesson.minutes}:00</span>
       </div>
@@ -60,6 +72,8 @@ export default function Lesson({ lesson }) {
   const { db, user, api } = useBackend();
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const watched = useRef(false);
   const isTeen = user.role === 'teen';
   const mentor = lessonMentor(db, lesson);
   const first = mentor?.first || lesson.by.split(' ')[0];
@@ -70,13 +84,34 @@ export default function Lesson({ lesson }) {
   const tickedCount = lesson.steps.filter((_, i) => ticked[i]).length;
   const ready = tickedCount === lesson.steps.length;
   const locked = !isTeen || ['submitted', 'confirmed'].includes(status) || user.paused;
+  const playing = !!state.playing[lesson.id];
   const toggle = (key) => set((prev) => ({ [key]: { ...prev[key], [lesson.id]: !prev[key][lesson.id] } }));
-
   const run = async (promise) => {
     setBusy(true);
     setError(await attempt(promise));
     setBusy(false);
   };
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const total = Math.max(4, Math.min(lesson.minutes, 8)) * 1000;
+    const timer = setInterval(() => {
+      setProgress((current) => (current >= 100 ? 100 : Math.min(100, current + (200 / total) * 100)));
+    }, 200);
+    return () => clearInterval(timer);
+  }, [playing, lesson.minutes]);
+
+  useEffect(() => {
+    if (progress < 100 || !playing) return;
+    set((prev) => ({ playing: { ...prev.playing, [lesson.id]: false } }));
+  }, [progress, playing, lesson.id, set]);
+
+  useEffect(() => {
+    if (progress < 100 || !isTeen || watched.current || locked || ticked[0]) return;
+    if (!/watch/i.test(lesson.steps[0] || '')) return;
+    watched.current = true;
+    run(api.saveSteps(lesson.id, { ...ticked, 0: true }));
+  }, [progress, isTeen, locked, ticked, lesson.steps, lesson.id, api]);
   const toggleStep = (i) => run(api.saveSteps(lesson.id, { ...ticked, [i]: !ticked[i] }));
 
   return (
@@ -84,7 +119,7 @@ export default function Lesson({ lesson }) {
       <main className="page">
         <NavBar title={lesson.type} back={backFor[user.role]} />
 
-        <Video lesson={lesson} saved={!!state.saved[lesson.id]} playing={!!state.playing[lesson.id]} onToggle={() => toggle('playing')} onSave={() => toggle('saved')} />
+        <Video lesson={lesson} saved={!!state.saved[lesson.id]} playing={playing} progress={progress} onToggle={() => toggle('playing')} onSave={() => toggle('saved')} />
 
         <div className="stack-8">
           <span className="tag tag-blue">
@@ -95,6 +130,11 @@ export default function Lesson({ lesson }) {
           <span className="row-meta">
             {lesson.minutes} min{lesson.size ? ` · ${lesson.size} ${state.saved[lesson.id] ? 'on this phone' : 'to download'}` : ''}
           </span>
+          {lesson.videoFrom && (
+            <a className="row-meta" href={lesson.videoUrl} target="_blank" rel="noreferrer">
+              Lesson video from {lesson.videoFrom} on YouTube
+            </a>
+          )}
         </div>
 
         <a className="confirmer" href={mentor ? `#/mentor/${mentor.id}` : undefined}>

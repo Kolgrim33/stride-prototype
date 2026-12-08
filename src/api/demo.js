@@ -35,7 +35,7 @@ export const demoClubs = [
     "short": "Wed, 4:30 pm",
     "ages": "Ages 13 to 17",
     "range": "13–17",
-    "lead": "Mentor · Fabulous L.",
+    "lead": "Mentor · Fabilous L.",
     "session": "Coding session",
     "confirmer": "Mentor",
     "note": "Led by checked student mentors.",
@@ -93,8 +93,8 @@ export const demoClubs = [
   {
     "id": "chess",
     "mentorId": "simba",
-    "name": "Chess and Debate Club",
-    "shortName": "Chess and Debate",
+    "name": "Chess Club",
+    "shortName": "Chess",
     "type": "Study",
     "day": 2,
     "time": "4:00 pm",
@@ -106,11 +106,37 @@ export const demoClubs = [
     "session": "Club session",
     "confirmer": "Coach",
     "note": "Coaches confirm attendance.",
-    "about": "Chess games and friendly debates that build focus and confidence. Coaches confirm every session.",
+    "about": "Boards, clocks and quiet games for beginners and players who already compete.",
+    "verified": true,
+    "sessionFeeCents": 0,
+    "currency": "USD",
     "cost": {
       "price": "Free to join",
       "note": "Boards and clocks provided"
     },
+    "spots": null
+  },
+  {
+    "id": "debate",
+    "mentorId": "tariro",
+    "name": "Debate Club",
+    "shortName": "Debate",
+    "type": "Study",
+    "day": 4,
+    "time": "6:00 pm",
+    "when": "Thursdays, 6:00 pm",
+    "short": "Thu, 6:00 pm",
+    "ages": "Ages 13 to 17",
+    "range": "13–17",
+    "lead": "Coach · Tariro N.",
+    "session": "Debate session",
+    "confirmer": "Coach",
+    "note": "Coaches confirm attendance.",
+    "about": "Prepared motions, short speeches and respectful argument.",
+    "verified": true,
+    "sessionFeeCents": 0,
+    "currency": "USD",
+    "cost": { "price": "Free", "note": "A guardian approves before a teen joins" },
     "spots": null
   },
   {
@@ -156,42 +182,168 @@ export const demoClubs = [
       "note": "Waived for any family who asks"
     },
     "spots": null
+  },
+  {
+    "id": "arise",
+    "mentorId": "nomalanga",
+    "name": "Arise and Shine",
+    "shortName": "Arise and Shine",
+    "type": "Career",
+    "day": 1,
+    "time": "5:30 pm",
+    "when": "Mondays, 5:30 pm",
+    "short": "Mon, 5:30 pm",
+    "lead": "Director · Nomalanga S.",
+    "session": "Mentorship session",
+    "confirmer": "Director",
+    "note": "The programme director confirms attendance.",
+    "about": "After-school mentorship in schoolwork, confidence and life skills, led by programme director Nomalanga Sibanda."
+  },
+  {
+    "id": "wild",
+    "mentorId": "rutendo",
+    "name": "WILD",
+    "shortName": "WILD",
+    "type": "Career",
+    "day": 6,
+    "time": "11:00 am",
+    "when": "Saturdays, 11:00 am",
+    "short": "Sat, 11:00 am",
+    "lead": "Facilitator · Rutendo C.",
+    "session": "Activity session",
+    "confirmer": "Facilitator",
+    "note": "The lead facilitator confirms attendance.",
+    "about": "Women’s Institute for Leadership Development, based in Bulawayo."
+  },
+  {
+    "id": "rail",
+    "mentorId": "mandla",
+    "name": "Rail of Hope",
+    "shortName": "Rail of Hope",
+    "type": "Career",
+    "day": 2,
+    "time": "5:30 pm",
+    "when": "Tuesdays, 5:30 pm",
+    "short": "Tue, 5:30 pm",
+    "lead": "Coordinator · Mandla P.",
+    "session": "Mentorship session",
+    "confirmer": "Coordinator",
+    "note": "The community coordinator confirms attendance.",
+    "about": "Community mentoring for teens in Bulawayo."
+  },
+  {
+    "id": "emzini",
+    "name": "Emzini weCode",
+    "shortName": "Emzini weCode",
+    "type": "Tech",
+    "day": 5,
+    "time": "5:30 pm",
+    "when": "Fridays, 5:30 pm",
+    "short": "Fri, 5:30 pm",
+    "ages": "Ages 13 to 17",
+    "range": "13–17",
+    "mentorId": "eric",
+    "lead": "Founder · Eric K.",
+    "session": "Coding session",
+    "confirmer": "Founder",
+    "note": "The founder leads the programme.",
+    "about": "Computer science and mentorship from Emzini weCode, started in Bulawayo in 2019 by founder Eric Khumalo."
+  },
+  {
+    "id": "jci",
+    "mentorId": "anesu",
+    "name": "JCI",
+    "shortName": "JCI",
+    "type": "Career",
+    "day": 6,
+    "time": "2:00 pm",
+    "when": "Saturdays, 2:00 pm",
+    "short": "Sat, 2:00 pm",
+    "ages": "Ages 14 to 17",
+    "range": "14–17",
+    "lead": "Mentor · Anesu C.",
+    "session": "Leadership session",
+    "confirmer": "Mentor",
+    "note": "The mentorship chair confirms attendance.",
+    "about": "Leadership, public speaking and community projects with JCI Zimbabwe."
+  },
+  {
+    "id": "nareve",
+    "mentorId": "tawanda",
+    "name": "Nareve Football Club",
+    "shortName": "Nareve FC",
+    "type": "Sport",
+    "day": 0,
+    "time": "9:00 am",
+    "when": "Sundays, 9:00 am",
+    "short": "Sun, 9:00 am",
+    "lead": "Head coach · Tawanda N.",
+    "session": "Training session",
+    "confirmer": "Head coach",
+    "note": "The head coach confirms attendance.",
+    "about": "Club training with Nareve Football Club, led by head coach Tawanda Ndlovu."
+  },
+  {
+    "id": "magwegwe",
+    "mentorId": "sibusisiwe",
+    "name": "Magwegwe Youth Centre",
+    "shortName": "Magwegwe",
+    "type": "Arts",
+    "day": 3,
+    "time": "3:30 pm",
+    "when": "Wednesdays, 3:30 pm",
+    "short": "Wed, 3:30 pm",
+    "lead": "Manager · Sibusisiwe D.",
+    "session": "Centre session",
+    "confirmer": "Manager",
+    "note": "The centre manager confirms attendance.",
+    "about": "Supervised arts and activity sessions at Magwegwe Youth Centre in Old Magwegwe."
   }
-];
+].map((club) => ({
+  ages: "Ages 12 to 17",
+  range: "12–17",
+  verified: true,
+  sessionFeeCents: 0,
+  currency: "USD",
+  cost: { price: "Free", note: "A guardian approves before a teen joins" },
+  spots: null,
+  ...club
+}));
 
 export const demoMentors = [
   {
     "id": "fabulous",
-    "name": "Fabulous Lashid",
-    "short": "Fabulous L.",
-    "first": "Fabulous",
+    "name": "Fabilous Lashidi",
+    "short": "Fabilous L.",
+    "first": "Fabilous",
     "initials": "FL",
     "photo": "mentors/fabulous.jpg",
     "avatar": "mentors/fabulous-face.jpg",
-    "role": "Mentor at Junior Coders",
+    "role": "Project Director at Enactus NUST",
     "badge": "Stride Verified Mentor",
-    "since": "Mentoring with Stride since 2025",
+    "since": "Harare, Zimbabwe",
+    "linkedin": "https://www.linkedin.com/in/fabilous-lashidi-571ab0259/",
     "stats": [
       {
-        "value": "4",
-        "label": "checks passed"
+        "value": "NUST",
+        "label": "studies at"
       },
       {
-        "value": "40+",
-        "label": "sessions led"
+        "value": "Enactus",
+        "label": "directs"
       },
       {
-        "value": "25",
-        "label": "teens mentored"
+        "value": "Harare",
+        "label": "based in"
       }
     ],
-    "bio": "Fabulous leads Junior Coders every Wednesday, where 13 to 17 year olds build their first apps and games in small groups. He believes every young person can make something real with a laptop and a little patience, and he keeps sessions practical, friendly and on time.",
-    "parentNote": "I treat every session the way I would want my own family treated: on time, in a safe space, and with a short update for parents on what we built.",
+    "bio": "Fabilous Lashidi is a computer science student at the National University of Science and Technology and Project Director at Enactus NUST, in Harare. He builds AI products for communities in Zimbabwe, including work with CT Flex, which won at the African Insurance Exchange 2026, and PocketLedger, which won Hack for Humanity Harare 2026. He holds a data science certification from the Matsuo-Iwasawa Laboratory at the University of Tokyo and completed an ethical hacking and cyber defence bootcamp at ThreatVector Security Academy.",
+    "parentNote": "Guardians can read every message on Stride.",
     "teaches": [
-      "Python basics",
-      "Building small games",
+      "Python",
+      "Computer science",
       "Problem solving",
-      "Confidence to present"
+      "Version control"
     ],
     "checks": [
       "ID verified",
@@ -402,7 +554,7 @@ export const demoMentors = [
     "initials": "SD",
     "photo": null,
     "avatar": null,
-    "role": "Coach at Chess and Debate Club",
+    "role": "Coach at Chess Club",
     "badge": "Stride Verified Leader",
     "since": "Leading a club on Stride",
     "stats": [
@@ -419,10 +571,10 @@ export const demoMentors = [
         "label": "sessions"
       }
     ],
-    "bio": "Simba leads Chess and Debate Club every week and confirms each session on Stride.",
+    "bio": "Simba Dube coaches Chess Club. He runs boards for beginners and for players who already compete, and he confirms every session on Stride.",
     "parentNote": "I confirm every session on Stride, so you always know your teen was there.",
     "teaches": [
-      "Chess and Debate Club"
+      "Chess Club"
     ],
     "checks": [
       "Coach ID checked",
@@ -507,6 +659,121 @@ export const demoMentors = [
   }
 ];
 
+const lead = (id, name, short, first, initials, role, club) => ({
+  id, name, short, first, initials, photo: null, avatar: null, role,
+  badge: "Stride Verified Leader",
+  since: "Leading a club on Stride",
+  stats: [
+    { value: "3", label: "checks passed" },
+    { value: "1", label: "club led" },
+    { value: "Weekly", label: "sessions" }
+  ],
+  bio: `${name} is ${role}.`,
+  parentNote: "I confirm every session on Stride, so you always know your teen was there.",
+  teaches: [club],
+  checks: ["ID checked", "Safeguarding training complete", "Venue and first aid checked"],
+  listed: true
+});
+
+demoMentors.push(
+  lead("tariro", "Tariro Ncube", "Tariro N.", "Tariro", "TN", "Coach at Debate Club", "Debate Club"),
+  lead("nomalanga", "Nomalanga Sibanda", "Nomalanga S.", "Nomalanga", "NS", "Programme director at Arise and Shine", "Arise and Shine"),
+  lead("rutendo", "Rutendo Chikore", "Rutendo C.", "Rutendo", "RC", "Lead facilitator at WILD", "WILD"),
+  lead("mandla", "Mandla Phiri", "Mandla P.", "Mandla", "MP", "Community coordinator at Rail of Hope", "Rail of Hope"),
+  lead("anesu", "Anesu Chiweshe", "Anesu C.", "Anesu", "AC", "Mentorship chair at JCI", "JCI"),
+  lead("tawanda", "Tawanda Ndlovu", "Tawanda N.", "Tawanda", "TN", "Head coach at Nareve Football Club", "Nareve Football Club"),
+  lead("sibusisiwe", "Sibusisiwe Dube", "Sibusisiwe D.", "Sibusisiwe", "SD", "Centre manager at Magwegwe Youth Centre", "Magwegwe Youth Centre")
+);
+
+const fromLinkedIn = (person) => ({
+  photo: null,
+  avatar: null,
+  badge: "Public LinkedIn profile",
+  parentNote: "Guardians can read every message on Stride.",
+  checks: ["Public LinkedIn profile"],
+  listed: true,
+  ...person
+});
+
+demoMentors.unshift(
+  fromLinkedIn({
+    id: "wilson",
+    name: "Wilson Mtotela",
+    photo: "mentors/wilson.jpg",
+    avatar: "mentors/wilson-face.jpg",
+    short: "Wilson M.",
+    first: "Wilson",
+    initials: "WM",
+    role: "Healthcare quality specialist, CLSI",
+    since: "Harare, Zimbabwe",
+    linkedin: "https://www.linkedin.com/in/wilson-mtotela-dba-mba-hbmls-9a07a038/",
+    stats: [
+      { value: "CLSI", label: "works at" },
+      { value: "20+", label: "years" },
+      { value: "Harare", label: "based in" }
+    ],
+    bio: "Wilson Mtotela is a healthcare quality specialist. He is Regional Contract Manager at the Clinical and Laboratory Standards Institute and ISO 15189 Team Lead at SADCAS. He holds a Doctor of Business Administration in healthcare management, an MBA and an HBMLS, and has spent more than twenty years helping medical laboratories build quality systems.",
+    teaches: ["Laboratory quality", "ISO 15189", "Mentoring professionals", "Training design"]
+  }),
+  fromLinkedIn({
+    id: "dean",
+    name: "Dean Gwasira",
+    photo: "mentors/dean.jpg",
+    avatar: "mentors/dean-face.jpg",
+    short: "Dean G.",
+    first: "Dean",
+    initials: "DG",
+    role: "Environmental scientist, CAFCA",
+    since: "Harare, Zimbabwe",
+    linkedin: "https://www.linkedin.com/in/dean-gwasira/",
+    stats: [
+      { value: "CAFCA", label: "works at" },
+      { value: "EHS", label: "leads" },
+      { value: "Harare", label: "based in" }
+    ],
+    bio: "Dean Gwasira is an environmental scientist and sustainability practitioner. He is Environmental Health and Safety Officer and Sustainability Reporting Lead at CAFCA Ltd in Harare, and holds a BSc in Environmental Science from Chinhoyi University of Technology. His work covers energy, emissions reporting and workplace safety.",
+    teaches: ["Sustainability", "Energy management", "Workplace safety", "Environmental reporting"]
+  }),
+  fromLinkedIn({
+    id: "gershom",
+    name: "Gershom Mhlanga",
+    photo: "mentors/gershom.jpg",
+    avatar: "mentors/gershom-face.jpg",
+    short: "Gershom M.",
+    first: "Gershom",
+    initials: "GM",
+    role: "Engineering student and Enactus NUST president",
+    since: "Bulawayo, Zimbabwe",
+    linkedin: "https://www.linkedin.com/in/gershom-mhlanga/",
+    stats: [
+      { value: "NUST", label: "studies at" },
+      { value: "Enactus", label: "president" },
+      { value: "Bulawayo", label: "based in" }
+    ],
+    bio: "Gershom Mhlanga studies industrial and manufacturing engineering at the National University of Science and Technology in Bulawayo. He is president of Enactus NUST, where student teams build community projects, including work on climate action and road safety.",
+    teaches: ["Engineering", "Climate action", "Community projects", "Leadership"]
+  }),
+  fromLinkedIn({
+    id: "tinotenda",
+    name: "Tinotenda Marcus Mutanga",
+    photo: "mentors/tinotenda.jpg",
+    avatar: "mentors/tinotenda-face.jpg",
+    short: "Tinotenda M.",
+    first: "Tinotenda",
+    initials: "TM",
+    role: "Industrial engineer, designer and visual artist",
+    since: "Bulawayo, Zimbabwe",
+    linkedin: "https://www.linkedin.com/in/tinotenda-marcus-mutanga/",
+    stats: [
+      { value: "NUST", label: "studies at" },
+      { value: "Enactus", label: "team" },
+      { value: "Bulawayo", label: "based in" }
+    ],
+    bio: "Tinotenda Marcus Mutanga is an industrial engineer, designer and visual artist in Bulawayo. He studies industrial engineering at NUST, interned at Delta Corporation, and has led creative work for Enactus NUST. His solo exhibition, A Mayor’s Memoir, opened at the National Gallery of Zimbabwe in Bulawayo.",
+    teaches: ["Design", "Visual art", "Industrial engineering", "Creative projects"]
+  })
+);
+
 export const demoLessons = [
   {
     "id": "python",
@@ -514,10 +781,9 @@ export const demoLessons = [
     "type": "Tech",
     "club": "coders",
     "title": "Build a quiz in 20 lines of Python",
-    "minutes": 6,
-    "size": "14 MB",
-    "by": "Fabulous L.",
-    "from": "from your mentor Fabulous L.",
+    "minutes": 9,
+    "by": "Fabilous L.",
+    "from": "from your mentor Fabilous L.",
     "badge": "Builder",
     "confirmer": "mentor",
     "watched": 0,
@@ -528,7 +794,8 @@ export const demoLessons = [
       "Run it for a friend at Junior Coders"
     ],
     "image": "lessons/python.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=zehwgTB0vV8",
+    "videoFrom": "Bro Code",
     "createdAt": "2026-10-01T10:00:00.000Z"
   },
   {
@@ -538,9 +805,8 @@ export const demoLessons = [
     "club": "chess",
     "title": "Three opening traps to know",
     "minutes": 8,
-    "size": "22 MB",
     "by": "Simba D.",
-    "from": "from your Chess and Debate coach",
+    "from": "from your Chess Club coach",
     "badge": "Strategist",
     "confirmer": "coach",
     "watched": 3,
@@ -551,7 +817,8 @@ export const demoLessons = [
       "Write one line on what happened"
     ],
     "image": "lessons/chess.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=jrUalgPaiPQ",
+    "videoFrom": "Smartypants Chess",
     "createdAt": "2026-10-01T10:00:00.000Z"
   },
   {
@@ -560,8 +827,7 @@ export const demoLessons = [
     "type": "Arts",
     "club": "choir",
     "title": "Warm up your voice in 60 seconds",
-    "minutes": 5,
-    "size": "9 MB",
+    "minutes": 1,
     "by": "Nyasha P.",
     "from": "from your choir leader",
     "badge": "Steady Voice",
@@ -574,7 +840,8 @@ export const demoLessons = [
       "Do it before the next one too"
     ],
     "image": "lessons/voice.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=gHY4qNSKY1Y",
+    "videoFrom": "AmaZane Channel",
     "createdAt": "2026-10-01T10:00:00.000Z"
   },
   {
@@ -584,7 +851,6 @@ export const demoLessons = [
     "club": "robotics",
     "title": "Make a robot follow a line",
     "minutes": 9,
-    "size": "24 MB",
     "by": "Ruvimbo K.",
     "from": "from your Robotics mentor",
     "badge": "Maker",
@@ -597,7 +863,8 @@ export const demoLessons = [
       "Explain it to your group on Friday"
     ],
     "image": "lessons/linebot.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=bwaEEXmUkrw",
+    "videoFrom": "OmArTronics plus",
     "createdAt": "2026-10-01T10:00:00.000Z"
   },
   {
@@ -607,7 +874,6 @@ export const demoLessons = [
     "club": "vocational",
     "title": "Measure twice, cut once",
     "minutes": 7,
-    "size": "18 MB",
     "by": "Blessing T.",
     "from": "from your Vocational trainer",
     "badge": "Craftsperson",
@@ -620,7 +886,8 @@ export const demoLessons = [
       "Show your marks to the trainer"
     ],
     "image": "lessons/stool.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=F202Whnx27M",
+    "videoFrom": "The Home Depot",
     "createdAt": "2026-10-01T10:00:00.000Z"
   },
   {
@@ -630,7 +897,6 @@ export const demoLessons = [
     "club": "football",
     "title": "A five minute warm up that prevents injury",
     "minutes": 5,
-    "size": "11 MB",
     "by": "Farai M.",
     "from": "from your Football coach",
     "badge": "Ready to Play",
@@ -643,7 +909,8 @@ export const demoLessons = [
       "Lead your team on Saturday"
     ],
     "image": "lessons/warmup.webp",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=ij57OFjvwpk",
+    "videoFrom": "Progressive Soccer",
     "createdAt": "2026-10-01T10:00:00.000Z"
   }
 ];
@@ -653,12 +920,35 @@ export function withDemo(db) {
   const out = { ...db, users: { ...db.users }, mentors: { ...db.mentors }, clubs: { ...db.clubs }, lessons: { ...db.lessons } };
   for (const c of demoClubs) out.clubs[c.id] ||= c;
   for (const m of demoMentors) {
-    if (out.mentors[m.id]) continue;
+    const existing = out.mentors[m.id];
+    if (existing) {
+      const patch = {};
+      if (!existing.photo && m.photo) patch.photo = m.photo;
+      if (!existing.avatar && m.avatar) patch.avatar = m.avatar || m.photo;
+      if (!existing.linkedin && m.linkedin) {
+        patch.linkedin = m.linkedin;
+        patch.name = m.name;
+        patch.short = m.short;
+        patch.first = m.first;
+        patch.role = m.role;
+        patch.bio = m.bio;
+        patch.since = m.since;
+      }
+      if (Object.keys(patch).length) out.mentors[m.id] = { ...existing, ...patch };
+      continue;
+    }
     const userId = `u_demo_${m.id}`;
     out.mentors[m.id] = { ...m, userId };
     out.users[userId] ||= { id: userId, role: 'mentor', name: m.name, mentorId: m.id, approved: true, demo: true };
   }
-  for (const l of demoLessons) out.lessons[l.id] ||= l;
+  for (const l of demoLessons) {
+    const existing = out.lessons[l.id];
+    if (!existing) {
+      out.lessons[l.id] = l;
+      continue;
+    }
+    if (!existing.videoUrl && l.videoUrl) out.lessons[l.id] = { ...existing, videoUrl: l.videoUrl, videoFrom: l.videoFrom };
+  }
   return out;
 }
 
@@ -669,10 +959,14 @@ export function demoSnapshot() {
   const created = new Date().toISOString();
   base.users.u_demo_guardian = { id: 'u_demo_guardian', role: 'guardian', name: 'Chiedza Moyo', contact: '', relation: 'Mother', createdAt: created };
   base.users[DEMO_TEEN_ID] = {
-    id: DEMO_TEEN_ID, role: 'teen', name: 'Tino', surname: 'Moyo', nickname: 'Tino', dob: '2012-03-10', guardianId: 'u_demo_guardian',
+    id: DEMO_TEEN_ID, uid: 'look', role: 'teen', name: 'Tino', surname: 'Moyo', nickname: 'Tino', dob: '2012-03-10', guardianId: 'u_demo_guardian',
     mentorId: 'fabulous', color: '#2f6f63', interests: ['Sport', 'Study', 'Tech'], goal: 2, routine: { Sun: { label: 'Family', icon: 'home' } },
     paused: false, quietHours: true, consent: { account: true, clubs: true, mentor: true, messages: true, record: false }, consentLog: [], createdAt: created, demo: true
   };
   for (const clubId of ['football', 'chess']) base.memberships[`m_demo_${clubId}`] = { id: `m_demo_${clubId}`, teenId: DEMO_TEEN_ID, clubId, since: '2026-09-01' };
+  base.tasks[`${DEMO_TEEN_ID}_python`] = {
+    id: `${DEMO_TEEN_ID}_python`, teenId: DEMO_TEEN_ID, lessonId: 'python', steps: { 0: true },
+    status: 'draft', submittedAt: null, reviewedAt: null, reviewedBy: null, note: null
+  };
   return { db: base, session: { userId: DEMO_TEEN_ID }, identity: null, ready: true, error: null };
 }

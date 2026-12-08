@@ -9,6 +9,9 @@ import { reportReasons } from '../data.js';
 import { lessonList, listedMentors, taskFor, threads } from '../api/selectors.js';
 import { formatWhenShort } from '../api/dates.js';
 
+const featuredMentors = ['wilson', 'dean', 'gershom', 'tinotenda'];
+const hasPhoto = (mentor) => Boolean(mentor.avatar || mentor.photo);
+
 function ProfileCard({ person }) {
   return (
     <a className="profile-card" href={`#/mentor/${person.id}`} aria-label={`View ${person.name}'s profile`}>
@@ -93,9 +96,15 @@ function ReportSheet({ api, mentorId, onClose }) {
 export default function Mentor() {
   const { db, user: teen, api } = useBackend();
   const [reporting, setReporting] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const mentor = teen.consent.mentor && teen.mentorId ? db.mentors[teen.mentorId] : null;
   const convos = threads(db, { teenId: teen.id }, 'teen');
-  const others = listedMentors(db).filter((m) => m.id !== mentor?.id);
+  const listed = listedMentors(db).filter((m) => m.id !== mentor?.id);
+  const others = [
+    ...featuredMentors.map((id) => listed.find((m) => m.id === id)).filter(Boolean),
+    ...listed.filter((m) => !featuredMentors.includes(m.id))
+  ];
+  const visible = showAll ? others : others.filter(hasPhoto);
   const challenge = mentor
     ? [...lessonList(db)].reverse().find((l) => l.mentorId === mentor.id && taskFor(db, teen.id, l.id)?.status !== 'confirmed')
     : null;
@@ -186,9 +195,14 @@ export default function Mentor() {
       )}
 
       {others.length > 0 && <h2 className="section-title">More mentors</h2>}
-      {others.map((person) => (
+      {visible.map((person) => (
         <ProfileCard key={person.id} person={person} />
       ))}
+      {!showAll && visible.length < others.length && (
+        <button type="button" className="btn btn-ghost load-more" onClick={() => setShowAll(true)}>
+          Load more
+        </button>
+      )}
 
       <button type="button" className="btn btn-danger-outline" onClick={() => setReporting(true)}>
         <Icon name="flag" size={18} />
