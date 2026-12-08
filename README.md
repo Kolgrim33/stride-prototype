@@ -58,12 +58,48 @@ Server environment variables: `FIREBASE_SERVICE_ACCOUNT` (the service account JS
 - `dev/`: the fake-Google test harness
 - `src/screens/`: one file per screen. Mentor screens are in `src/screens/mentor/`, sign-up and sign-in in `src/screens/onboarding/`.
 - `src/store.jsx`: per-device UI state only (filters, saved lessons, which teen a guardian is looking at)
-- `src/data.js`: the club, lesson and mentor catalogue the seed is built from
+- `src/data.js`: fixed vocabulary (categories, filters, report reasons)
+- `src/api/demo.js`: the hardcoded sample catalogue (clubs, mentors, lessons) from the fabber04 fork, used by "Look around first" and as the offline fallback
+- `src/partners.js` and `src/components/Partners.jsx`: the Bulawayo partners block
 - `src/styles.css`: design tokens at the top, then the styles for each part of the app
 
-## Sample data
+## Partners in Bulawayo
 
-The names (Stride, Tino, Rudo, Fabulous Lashid) and the clubs are placeholders. Nothing here is real, and no impact numbers are claimed.
+Stride is already working across Bulawayo. Local activity clubs and community organisations deliver structured mentorship and physical programmes, and Stride works with the police, government ministries and industry bodies on enforcement and accountability.
+
+- **Mentorship and physical programmes:** Arise and Shine, WILD, Rail of Hope, Emzini weCode, JCI, Nareve Football Club, Magwegwe Youth Centre.
+- **Enforcement and accountability:** Zimbabwe Republic Police (ZRP), relevant government ministries, Ingwebu.
+
+The list shows on the welcome screen and, in a shorter form, on the guardian Account screen. Edit the names and intro in `src/partners.js`; both screens read from it.
+
+## Sample data and look-around mode
+
+"Look around first" on the welcome screen (or `/?look`) opens a sample session with no sign-in, using `src/api/demo.js`. The mentor tab is at `/?look#/mentor`.
+
+The catalogue includes fabber04's three mentors with photos (Fabulous Lashid, Charlene Mtetwa, Eric Khumalo; photos in `public/mentors/`) plus six sample mentors without photos (Farai, Ruvimbo, Blessing, Simba, Nyasha, Chipo). The names and clubs are placeholders, and no impact numbers are claimed. Real signed-in accounts only see mentors an admin has approved in Firestore.
+
+## Deploying
+
+The web app is static and goes to Firebase Hosting (project `stride-app-zw`, site `stride-zw`, https://stride-zw.web.app).
+
+```bash
+npm run build
+firebase deploy --only hosting --project stride-app-zw
+```
+
+Always pass `--project stride-app-zw`. A machine whose Firebase CLI has another active project can otherwise target the wrong one (this happened once and the deploy failed before uploading). Hosting only covers the front end. The chat and API server runs on Render (`server/chat-server.js`) and is deployed separately.
+
+### Giving a teammate deploy access
+
+1. In the Firebase console, open Project settings, then Users and permissions, and add their Google email. **Firebase Hosting Admin** is enough to deploy. Editor also works but allows changes to Firestore and Auth.
+2. On GitHub, add them under the repository's Settings, then Collaborators (or have them fork).
+3. They install `firebase-tools`, run `firebase login`, clone the repo, check out `live/firebase-chatbot`, then build and deploy with the commands above.
+
+Do not share the service account key (`FIREBASE_SERVICE_ACCOUNT`); invite people through the console so access can be revoked. Pull the latest branch before deploying, because each deploy replaces the live site.
+
+## Work branch
+
+Work happens on `live/firebase-chatbot`. Do not commit to `master`.
 
 ## Next steps
 
